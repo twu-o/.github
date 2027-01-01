@@ -14,7 +14,7 @@ const FILES = {
   "memo.md": "メモ\n",
   "src/app.js": "1;\n",
   "src/app.test.js": "test\n",
-  "src/AGENTS.md": "入口\n",
+  "src/AGENTS.md": "test\n",
   "src/.env": "A=1\n",
   "src/.tool/settings.json": "{}\n",
   "src/.well-known/a.txt": "a\n",
@@ -78,7 +78,7 @@ function setup(t, files = {}) {
     files: (tag) => git(pub, "ls-tree", "-r", "--name-only", tag).split("\n"),
     notes: (tag) => git(pub, "tag", "-l", "--format=%(contents)", tag),
   };
-  repo.commit("feat: 最初の形 (#1)", { ...FILES, ...files });
+  repo.commit("feat: 初期実装 (#1)", { ...FILES, ...files });
   return repo;
 }
 
