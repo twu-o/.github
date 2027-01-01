@@ -1,0 +1,115 @@
+{
+  "$comment": "文字色とフォーカスの色を、コントラストが最も低くなる背景色と組み合わせて書く。use は基準値の種類で、text（4.5）、large-text（3）、ui（3）。min を指定すると、より厳しい基準で検査する。値はサンプルなので、使う色に合わせて変更し、テーマやライト・ダークごとに追加する。",
+  "pairs": [
+    {
+      "name": "text/primary on bg/inset (Light)",
+      "fg": "#474445",
+      "bg": "#edeaeb",
+      "use": "text",
+      "min": 4.6
+    },
+    {
+      "name": "text/secondary on bg/inset (Light)",
+      "fg": "#595757",
+      "bg": "#edeaeb",
+      "use": "text",
+      "min": 4.6
+    },
+    {
+      "name": "text/muted on bg/inset (Light)",
+      "fg": "#6b6869",
+      "bg": "#edeaeb",
+      "use": "text",
+      "min": 4.6
+    },
+    {
+      "name": "text/link on bg/inset (Light)",
+      "fg": "#b14164",
+      "bg": "#edeaeb",
+      "use": "text",
+      "min": 4.6
+    },
+    {
+      "name": "text/secondary on bg/selected (Light)",
+      "fg": "#595757",
+      "bg": "#fae0e7",
+      "use": "text",
+      "min": 4.6
+    },
+    {
+      "name": "text/on-accent on accent/primary (Light)",
+      "fg": "#1f191b",
+      "bg": "#f982a2",
+      "use": "text",
+      "min": 4.6
+    },
+    {
+      "name": "focus on bg/inset (Light)",
+      "fg": "#d46182",
+      "bg": "#edeaeb",
+      "use": "ui"
+    },
+    {
+      "name": "text/primary on bg/surface (Dark)",
+      "fg": "#c4c8cf",
+      "bg": "#2c2f34",
+      "use": "text",
+      "min": 4.6
+    },
+    {
+      "name": "text/secondary on bg/surface (Dark)",
+      "fg": "#aaaeb4",
+      "bg": "#2c2f34",
+      "use": "text",
+      "min": 4.6
+    },
+    {
+      "name": "text/muted on bg/surface (Dark)",
+      "fg": "#94989e",
+      "bg": "#2c2f34",
+      "use": "text",
+      "min": 4.6
+    },
+    {
+      "name": "text/link on bg/surface (Dark)",
+      "fg": "#f982a2",
+      "bg": "#2c2f34",
+      "use": "text",
+      "min": 4.6
+    },
+    {
+      "name": "text/secondary on bg/selected (Dark)",
+      "fg": "#aaaeb4",
+      "bg": "#4d3842",
+      "use": "text",
+      "min": 4.6
+    },
+    {
+      "name": "text/on-accent on accent/primary (Dark)",
+      "fg": "#181b1f",
+      "bg": "#f982a2",
+      "use": "text",
+      "min": 4.6
+    },
+    {
+      "name": "focus on bg/surface (Dark)",
+      "fg": "#f982a2",
+      "bg": "#2c2f34",
+      "use": "ui"
+    },
+    {
+      "name": "status/on-success on status/success",
+      "fg": "#1f191b",
+      "bg": "#68b633",
+      "use": "text",
+      "min": 4.6
+    },
+    {
+      "name": "status/on-danger on status/danger",
+      "fg": "#1f191b",
+      "bg": "#f96c4b",
+      "use": "text",
+      "min": 4.6
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /starter/all/.github/workflows
+      - /starter/ael/.github/workflows
+      - /starter/screen/.github/workflows
+      - /starter/publish/.github/workflows
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7 # 悪意のあるバージョンは、公開後数日以内に見つかることが多い
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci

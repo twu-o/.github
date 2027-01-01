@@ -1,0 +1,15 @@
+name: ael
+
+on:
+  pull_request:
+    # ラベル spec-breaking-ok の変更時にも実行する
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ael:
+    uses: twu-o/.github/.github/workflows/ael.yml@v1.0.0

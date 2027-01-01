@@ -1,0 +1,13 @@
+name: gitleaks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    uses: twu-o/.github/.github/workflows/gitleaks.yml@v1.0.0

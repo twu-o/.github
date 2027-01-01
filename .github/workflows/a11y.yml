@@ -1,0 +1,41 @@
+name: a11y
+
+on:
+  workflow_call:
+    inputs:
+      pairs:
+        description: 検査する色の組み合わせの JSON
+        type: string
+        default: a11y/contrast.json
+      tool:
+        description: 検査スクリプトのパス（省略時は kit のスクリプトを使う）
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  contrast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Checkout kit
+        if: inputs.tool == ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: twu-o/kit
+          ref: v0.1.0
+          path: .kit
+          persist-credentials: false
+
+      - name: Contrast
+        env:
+          TOOL: ${{ inputs.tool || '.kit/color/contrast.mjs' }}
+          PAIRS: ${{ inputs.pairs }}
+        run: node "$TOOL" "$PAIRS"

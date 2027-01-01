@@ -1,0 +1,7 @@
+# 公開用リポジトリに公開するファイルの一覧
+# ルートからのパスを 1 行に 1 つ書く。フォルダーは末尾に / を付ける。
+# テスト、CI、.env などは自動で除外される（https://github.com/twu-o/.github/blob/main/docs/publish.md）。
+README.md
+LICENSE
+index.html
+src/
