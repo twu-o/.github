@@ -1,0 +1,19 @@
+name: publish
+
+# 使い方: https://github.com/twu-o/.github/blob/main/docs/publish.md
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    uses: twu-o/.github/.github/workflows/publish.yml@v1.0.0
+    with:
+      public-repository: twu-o/WORK-NAME # 公開用リポジトリに変更する
+      # build: npm ci && npm run build # ビルドが必要な場合
+    secrets:
+      deploy-key: ${{ secrets.PUBLISH_DEPLOY_KEY }}

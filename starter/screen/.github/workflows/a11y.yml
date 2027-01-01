@@ -1,0 +1,13 @@
+name: a11y
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  a11y:
+    uses: twu-o/.github/.github/workflows/a11y.yml@v1.0.0

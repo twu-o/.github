@@ -1,0 +1,49 @@
+name: ael
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # VERSION と SHA256 は同時に変更する（docs/ci.md）
+      VERSION: 0.3.0
+      SHA256: 77fb50379f891f3ae3923cd16dbd9d64b5da8dfcbc3b19fc58583ac9240c4b4c
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install AEL
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -sSfL -o ael.tar.gz "https://github.com/0xff-ai/ael/releases/download/v$VERSION/ael-x86_64-unknown-linux-gnu.tar.gz"
+          echo "$SHA256  ael.tar.gz" | sha256sum -c -
+          tar -xzf ael.tar.gz ael
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: Check pull request
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          # 仕様を初めて追加する PR は、全体が破壊的変更と判定されるため比較しない
+          if git cat-file -e "$BASE:.ael/kcl.mod" 2>/dev/null; then
+            ael diff --base "$BASE" ${{ !contains(github.event.pull_request.labels.*.name, 'spec-breaking-ok') && '--fail-on-breaking' || '' }} HEAD
+          fi
+          ael check --strict --allow-spec-edit --base "$BASE" </dev/null
+
+      - name: Check
+        if: github.event_name != 'pull_request'
+        run: ael check --strict </dev/null
+
+      - name: Summary
+        if: always()
+        run: ael map >> "$GITHUB_STEP_SUMMARY"
