@@ -12,7 +12,7 @@ ael.Requirement("save_note_offline") {
 }
 
 ael.Invariant("no_silent_data_loss") {
-    title = "通知なしにメモが失われない"
+    title = "保存に失敗しても入力した内容が失われない"
     statement = "保存に失敗したときはエラーを表示し、入力中の内容を画面に残す。"
     category = "safety"
     scope = [ref.component("note_store")]
